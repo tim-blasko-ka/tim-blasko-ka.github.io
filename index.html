@@ -1,10 +1,6 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <meta name="robots" content="noindex, nofollow">
-<title>Nourishing the North Shore — FY26 KPI Dashboard</title>
+<title>NNS FY26 KPI Dashboard</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -348,8 +344,17 @@ body.locked header.site,body.locked main,body.locked footer.site,body.locked .mo
 .auth-btn:active{transform:translateY(1px)}
 .auth-err{font-size:12.5px;color:#c0563f;margin-top:12px;min-height:18px}
 </style>
-</head>
-<body class="locked">
+<style>
+.qb-table{width:100%;border-collapse:collapse;margin-top:12px;font-size:12px}
+.qb-table th{text-align:right;font-weight:600;color:var(--ink-faint);font-size:11px;padding:3px 4px;border-bottom:1px solid var(--line)}
+.qb-table th:first-child{text-align:left}
+.qb-table td{text-align:right;padding:4px;color:var(--ink);font-variant-numeric:tabular-nums;font-weight:600}
+.qb-table td:first-child{text-align:left;color:var(--ink-soft);font-weight:600}
+.qb-table tr.qb-tot td{border-top:1px solid var(--line-strong);color:var(--green)}
+.qb-dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;vertical-align:middle}
+.growth-pause{background:rgba(154,147,135,.14);color:var(--ink-soft)}
+</style>
+<script>document.body.classList.add('locked');</script>
 
 <!-- ============================================================
      CASUAL PASSWORD GATE  (not real security — the page source,
@@ -397,9 +402,9 @@ body.locked header.site,body.locked main,body.locked footer.site,body.locked .mo
       <div class="sub">FY26 Strategic KPI Dashboard &middot; Connecting local farms to community tables</div>
     </div>
     <div class="header-meta">
-      <span class="fy-pill">Q1–Q2 FY26 &middot; Jan–Jun 2026</span>
+      <span class="fy-pill">Q1–Q3 FY26 &middot; Jan–Sep 2026</span>
       <span class="updated">Last updated:
-        <input type="text" id="lastUpdated" value="August 13, 2026">
+        <input type="text" id="lastUpdated" value="December 2, 2026">
       </span>
     </div>
   </div>
@@ -409,7 +414,7 @@ body.locked header.site,body.locked main,body.locked footer.site,body.locked .mo
 <main id="main"></main>
 
 <footer class="site">
-  Nourishing the North Shore &middot; FY26 KPI Dashboard &middot; Data through Q2 FY26 (Jan–Jun 2026)<br>
+  Nourishing the North Shore &middot; FY26 KPI Dashboard &middot; Data through Q3 FY26 (Jan–Sep 2026)<br>
   <button class="reset" id="resetBtn">Reset all manually-entered data</button>
 </footer>
 
@@ -451,7 +456,8 @@ body.locked header.site,body.locked main,body.locked footer.site,body.locked .mo
 </script>
 <script>
 /* ============================================================
-   NNS FY26 KPI Dashboard — Q2 update — data + rendering
+   NNS FY26 KPI Dashboard — Q3 update (data through Sep 30, 2026)
+   Source: KPI Framework spreadsheet, draft 3 (Dec 2, 2026)
    ============================================================ */
 const AREAS = [
   {id:'overview', tab:'Overview',           short:'Overview'},
@@ -474,107 +480,107 @@ const AREAS = [
 ];
 
 // status: good | warn | bad | idle
-// Now showing YTD as primary value; midyear pace = 50% of annual target
+// Primary value = year-to-date through Q3. Q3 pace benchmark = 75% of annual target.
+// q:[Q1,Q2,Q3]  cum:true = running total (each quarter includes the ones before)
 const KPIS = {
   vol:[
-    {id:'V1',name:'Active volunteers',baseline:46,blabel:'46 in FY25',current:71,clabel:'71 active (YTD)',q1:36,q2:35,target:61,tlabel:'61',unit:'',owner:'Callie',freq:'Quarterly',
-     status:'good',pct:100,note:'YTD count of 71 exceeds the FY26 goal of 61 — strong volunteer recruitment in the first half.'},
-    {id:'V2',name:'Volunteer retention (returning)',baseline:12,blabel:'12 returning FY25',current:24,clabel:'24 returning (YTD)',q1:12,q2:12,target:25,tlabel:'25',unit:'',owner:'Callie',freq:'Quarterly',
-     status:'good',pct:96,note:'24 returning volunteers YTD against a goal of 25 — nearly there.'},
-    {id:'V3',name:'Skills-based volunteers engaged',baseline:1,blabel:'1 in FY25',current:2,clabel:'2 engaged (YTD)',q1:2,q2:0,target:5,tlabel:'5',unit:'',owner:'Callie',freq:'Quarterly',
-     status:'warn',pct:40,note:'2 skills-based volunteers YTD (2 in Q1, 0 in Q2). On the path toward 5 but needs a push in H2.'},
+    {id:'V1',name:'Total volunteers engaged (all types)',baseline:46,blabel:'46 in FY25',current:182,clabel:'182 volunteers (YTD)',q:[45,154,182],cum:true,target:61,tlabel:'61',unit:'',owner:'Callie',freq:'Quarterly',
+     status:'good',pct:100,note:'182 volunteers so far this year — nearly three times the FY26 goal of 61. Includes 96 individual sign-ups, 80 corporate volunteers, and 6 skills-based volunteers.'},
+    {id:'V2',name:'Volunteer retention (returning)',baseline:12,blabel:'12 returning FY25',current:32,clabel:'32 returning (YTD)',q:[14,27,32],cum:true,target:25,tlabel:'25',unit:'',owner:'Callie',freq:'Quarterly',
+     status:'good',pct:100,note:'32 volunteers have returned from last year — past the goal of 25, and nearly triple the FY25 baseline of 12.'},
+    {id:'V3',name:'Skills-based volunteers engaged',baseline:1,blabel:'1 in FY25',current:6,clabel:'6 engaged (YTD)',q:[2,2,6],cum:true,target:5,tlabel:'5',unit:'',owner:'Callie',freq:'Quarterly',
+     status:'good',pct:100,note:'6 skills-based volunteers taking on special projects — goal of 5 exceeded, with 4 joining in Q3.'},
+    {id:'V5',name:'Corporate groups engaged',baseline:1,blabel:'1 in FY25',current:6,clabel:'6 groups (YTD)',q:[0,5,6],cum:true,target:5,tlabel:'5',unit:'',owner:'Callie',freq:'Quarterly',
+     status:'good',pct:100,note:'6 corporate partners (such as NEB and Liberty Mutual) have brought volunteer groups this year — goal of 5 exceeded.'},
     {id:'V4',name:'Volunteer type breakdown',owner:'Callie',freq:'Quarterly',status:'good',type:'breakdown',
-     breakdown:[{l:'Individual',v:71,c:'#4a7c59'},{l:'Group',v:8,c:'#8fb339'},{l:'Corporate',v:71,c:'#e8a838'}],
-     note:'150 total volunteers across all types (YTD). 71 individual (tracked in V1), 8 group, and 71 corporate. Corporate engagement is a Q2 highlight.'},
+     breakdown:[{l:'Individual',v:96,c:'#4a7c59'},{l:'Corporate',v:80,c:'#e8a838'},{l:'Skills-based',v:6,c:'#8fb339'}],
+     note:'182 volunteers YTD: 96 individual sign-ups (including committee members), 80 people who came with corporate groups, and 6 skills-based volunteers.'},
   ],
   zone:[
-    {id:'Z1',name:'Pounds of fresh produce delivered (VEGOUT)',baseline:70000,blabel:'70,000 lbs FY25',current:33526,clabel:'33,526 lbs (YTD)',q1:14936,q2:18590,target:90000,tlabel:'90,000 lbs',unit:'lbs',owner:'Giuliana',freq:'Quarterly',
-     status:'warn',pct:37,annual:true,note:'37% of the 90,000 lb goal at midyear. Distribution ramps in summer/fall — Q2 already up 24% over Q1.'},
-    {id:'Z2',name:'New VEGOUT markets / sites in Zone 1',baseline:0,blabel:'0 in FY25',current:4,clabel:'4 new sites (YTD)',q1:3,q2:1,target:3,tlabel:'3',unit:'',owner:'Giuliana',freq:'Quarterly',
-     status:'good',pct:100,note:'Target exceeded — 4 new sites against a goal of 3. Expansion goal achieved at midyear.'},
-    {id:'Z3',name:'New households offered subsidized Farm SHARE CSA',baseline:0,blabel:'0 in FY25',current:12,clabel:'12 households (YTD)',q1:0,q2:12,target:20,tlabel:'20',unit:'',owner:'Giuliana',freq:'Quarterly',
-     status:'warn',pct:60,note:'12 households enrolled as the Farm SHARE season opened in Q2. Aiming for 20 by year-end.'},
+    {id:'Z1',name:'Pounds of fresh produce delivered (VEGOUT)',baseline:70000,blabel:'70,000 lbs FY25',current:73397,clabel:'73,397 lbs (YTD)',q:[17364,18879,37154],target:90000,tlabel:'90,000 lbs',unit:'lbs',owner:'Giuliana',freq:'Quarterly',
+     status:'good',pct:82,annual:true,note:'82% of the 90,000 lb goal with a quarter to go — and already past all of FY25 (70,000 lbs). Q3 was the biggest quarter yet at 37,154 lbs, nearly double Q2. Includes Methuen and Salem, which are outside Zone 1.'},
+    {id:'Z2',name:'New VEGOUT markets / sites in Zone 1',baseline:0,blabel:'0 in FY25',current:4,clabel:'4 new sites (YTD)',q:[3,1,0],target:3,tlabel:'3',unit:'',owner:'Giuliana',freq:'Quarterly',
+     status:'good',pct:100,note:'Expansion goal exceeded — 4 new sites against a goal of 3. No new sites in Q3; Rowley COA, Newburyport COA, and Heritage House are returning partners from prior years.'},
+    {id:'Z3',name:'New households offered subsidized Farm SHARE CSA',baseline:0,blabel:'0 in FY25',current:15,clabel:'15 households (YTD)',q:[0,12,3],target:20,tlabel:'20',unit:'',owner:'Giuliana',freq:'Quarterly',
+     status:'warn',pct:75,note:'15 new households offered a subsidized share (12 in Q2, 3 in Q3) — 5 more reaches the goal of 20.'},
     {id:'Z4',name:'Individuals served through Food Access Programs',baseline:5000,blabel:'5,000 in FY25',target:5000,tlabel:'5,000',unit:'',owner:'Giuliana',freq:'Annually',status:'idle',annualHold:true,
      note:'Annual metric — reported at year-end. Need to establish tracking through partner surveys.'},
-    {id:'Z5',name:'Contracts completed vs. in development',owner:'Tany',freq:'Quarterly',status:'good',type:'fraction',num:25,den:30,
-     note:'25 of 30 contracts complete — strong progress from 0/30 in Q1 to 25/30 by end of Q2.'},
+    {id:'Z5',name:'Contracts completed vs. in development',owner:'Tany',freq:'Quarterly',status:'good',type:'fraction',num:29,den:30,
+     note:'29 of 30 partner contracts complete — up from 0 in Q1 and 25 in Q2. One remains in development.'},
   ],
   eval:[
-    {id:'P1',name:'Farm SHARE memberships',baseline:44,blabel:'44 in FY25',current:54,clabel:'54 memberships (YTD)',q1:0,q2:54,target:65,tlabel:'65',unit:'',owner:'Giuliana',freq:'Quarterly',
-     status:'good',pct:83,note:'54 memberships active as of Q2 — the seasonal CSA launches in summer, so Q1 was 0 by design. Well on pace toward 65.'},
+    {id:'P1',name:'Farm SHARE memberships',baseline:44,blabel:'44 in FY25',current:71,clabel:'71 memberships (YTD)',q:[0,54,71],target:65,tlabel:'65',unit:'',owner:'Giuliana',freq:'Quarterly',
+     status:'good',pct:100,note:'71 memberships — goal of 65 exceeded, and up from 44 in FY25. The seasonal CSA starts in summer, so Q1 was 0 by design.'},
     {id:'P2',name:'Farm SHARE participant satisfaction',baseline:9,blabel:'9 respondents FY25',target:20,tlabel:'20 respondents',unit:'',owner:'Giuliana',freq:'Annually',status:'idle',annualHold:true,
      note:'Annual survey metric — collected at season end. Goal: 20 respondents.'},
     {id:'P3',name:'Improved food access from VEGOUT',baseline:57,blabel:'57 respondents FY25',target:100,tlabel:'100 respondents',unit:'',owner:'Giuliana',freq:'Annually',status:'idle',annualHold:true,
      note:'Annual survey metric — measures change in food access among VEGOUT participants.'},
-    {id:'P4',name:'Cost per pound distributed (VEGOUT)',baseline:2.41,blabel:'$2.41 FY25',current:2.51,clabel:'$2.51/lb (YTD)',q1:2.83,q2:2.25,target:2.80,tlabel:'≤ $2.80',unit:'',owner:'Tany',freq:'Quarterly',
-     status:'good',lower:true,money:true,note:'YTD cost is $2.51/lb — under the $2.80 ceiling. Q2 dropped to $2.25/lb as volume scaled. Strong cost efficiency.'},
-    {id:'P5',name:'Produce purchased (all programs)',baseline:182283,blabel:'$182,283 FY25',current:101366,clabel:'$101,366 (YTD)',q1:40440,q2:60926,target:253000,tlabel:'$253,000',unit:'',money:true,owner:'Tany',freq:'Quarterly',
-     status:'good',pct:40,annual:true,note:'40% of the annual produce budget invested at midyear. Q2 spend ($60,926) reflects seasonal ramp-up with Farm SHARE.'},
+    {id:'P4',name:'Cost per pound distributed (VEGOUT)',baseline:2.41,blabel:'$2.41 FY25',current:2.44,clabel:'$2.44/lb (YTD avg.)',q:[2.42,2.22,2.70],target:2.80,tlabel:'≤ $2.80',unit:'',owner:'Tany',freq:'Quarterly',
+     status:'good',lower:true,money:true,dec:true,note:'Average of $2.44/lb across Q1–Q3 — under the $2.80 ceiling and close to FY25 ($2.41). Q3 rose to $2.70/lb, still under the ceiling. Each quarter = VEGOUT program cost ÷ pounds distributed.'},
+    {id:'P5',name:'Produce purchased (all programs)',baseline:182283,blabel:'$182,283 FY25',current:203639,clabel:'$203,639 (YTD)',q:[42152,59214,102273],target:253000,tlabel:'$253,000',unit:'',money:true,owner:'Tany',freq:'Quarterly',
+     status:'good',pct:80,annual:true,note:'80% of the annual produce budget invested in local farms through Q3 — already more than all of FY25. Q3 ($102,273) was the peak harvest quarter.'},
   ],
   fund:[
-    {id:'F1',name:'Total dollars raised',baseline:655266,blabel:'$655,266 FY25',current:235111,clabel:'$235,111 (YTD)',q1:146372,q2:88739,target:660105,tlabel:'$660,105',unit:'',money:true,owner:'Rosemary',freq:'Quarterly',
-     status:'warn',pct:36,annual:true,note:'36% of the annual goal raised at midyear — slightly behind the 50% pace. Q2 ($88,739) was lower than Q1 ($146,372). Fall fundraising season is key.'},
-    {id:'F2',name:'Donors by giving level',owner:'Rosemary',freq:'Quarterly',status:'good',type:'breakdown',
-     breakdown:[{l:'Small (<$500)',v:52,c:'#8fb339'},{l:'Mid ($500–$1K)',v:6,c:'#4a7c59'},{l:'Large ($1K–$5K)',v:12,c:'#e8a838'},{l:'Major ($5K+)',v:12,c:'#cf8f1f'}],
-     note:'YTD: 82 total donors. All levels tracking ahead of targets. Q2 added 16 small, 4 mid, 3 large, 0 major.'},
-    {id:'F3',name:'Donor retention rate',baseline:37,blabel:'37% in FY25 (116 donors)',current:47.4,clabel:'47.4% (46 donors)',target:null,tlabel:'Track trend',unit:'%',owner:'Rosemary',freq:'Quarterly',
-     status:'good',trend:true,note:'Retention at 47.4% (46 donors) YTD — up from 37% in FY25. Q2 data not yet reported; YTD average used.'},
-    {id:'F4',name:'Recurring / monthly donors',baseline:7,blabel:'7 in FY25',current:7,clabel:'7 donors (YTD)',q1:7,q2:7,target:8,tlabel:'8',unit:'',owner:'Rosemary',freq:'Quarterly',
-     status:'warn',pct:88,note:'Holding steady at 7 through Q2 — one more monthly donor reaches the FY26 goal.'},
-    {id:'F5',name:'Grant success rate (awarded / applied)',baseline:54,blabel:'54% in FY25',current:32,clabel:'32% (YTD)',target:50,tlabel:'≥ 50%',unit:'%',owner:'Rosemary',freq:'Quarterly',
-     status:'bad',atLeast:true,note:'YTD rate of 32% is below the 50% floor — down from 54.5% in Q1. More applications went out in Q2 with fewer awards so far. Worth reviewing the grant pipeline strategy for H2.'},
+    {id:'F1',name:'Total dollars raised',baseline:655266,blabel:'$655,266 FY25',current:427992,clabel:'$427,992 (YTD)',q:[146372,88739,192881],target:660105,tlabel:'$660,105',unit:'',money:true,owner:'Rosemary',freq:'Quarterly',
+     status:'warn',pct:64.8,annual:true,note:'64.8% of the annual goal raised — just under the 65% Q3 pace mark. Q3 ($192,881) was the strongest quarter this year, and the annual appeal and year-end giving are still ahead in Q4.'},
+    {id:'F2',name:'Donors by giving level (per quarter)',owner:'Rosemary',freq:'Quarterly',status:'idle',type:'qbreak',
+     levels:[{l:'Small (up to $500)',q:[34,16,67],c:'#8fb339'},{l:'Mid ($501–$1K)',q:[2,4,17],c:'#4a7c59'},{l:'Large ($1K–$5K)',q:[9,3,25],c:'#e8a838'},{l:'Major ($5K+)',q:[12,0,9],c:'#cf8f1f'}],
+     note:'Donors giving in each quarter, by level. Quarters are not added together because a donor who gives in more than one quarter would be counted twice. Target to be set.'},
+    {id:'F3',name:'Donor retention rate',baseline:37,blabel:'37% in FY25 (116 donors)',current:54,clabel:'54%<span class="unit">in Q3 · 106 donors</span>',q:[55,46,54],target:null,tlabel:'Track trend',unit:'%',owner:'Rosemary',freq:'Quarterly',
+     status:'good',trend:true,note:'54% of Q3 donors had also given in the prior year — well above the FY25 rate of 37%. Quarterly trend: 55% → 46% → 54%. Year-to-date rate TBD.'},
+    {id:'F4',name:'Recurring / monthly donors',baseline:7,blabel:'7 in FY25',current:8,clabel:'8 donors (YTD)',q:[7,7,8],target:8,tlabel:'8',unit:'',owner:'Rosemary',freq:'Quarterly',
+     status:'good',pct:100,note:'Goal reached — a new monthly donor joined in Q3, bringing the total to 8.'},
+    {id:'F5',name:'Grant success rate (awarded / decided)',baseline:54,blabel:'54% in FY25',current:69.4,clabel:'69.4% (YTD)',q:[54.5,57,69.4],cum:true,target:50,tlabel:'≥ 50%',unit:'%',owner:'Rosemary',freq:'Quarterly',
+     status:'good',atLeast:true,note:'69.4% of grant decisions received this year were awards — well above the 50% floor. Counted by the date a funder issued its decision, not the application date.'},
   ],
   brand:[
-    {id:'B1',name:'Website page visits (quarterly)',baseline:1885,blabel:'1,885/qtr in FY25',current:9732,clabel:'9,732 visits (YTD)',q1:4503,q2:5229,target:2100,tlabel:'2,100/qtr (700/mo)',unit:'',owner:'Tany',freq:'Quarterly',
-     status:'good',pct:100,note:'YTD visits (9,732) far exceed the target of 700/month. Q2 (5,229) up 16% over Q1 (4,503). Strong web engagement.'},
-    {id:'B2',name:'Social media followers',baseline:3690,blabel:'3,690 FY25',current:3929,clabel:'3,929 followers (YTD)',q1:3863,q2:66,target:4000,tlabel:'4,000',unit:'',owner:'Tany',freq:'Quarterly',
-     status:'good',pct:98,note:'3,929 followers — just 71 away from the 4,000 target. Q2 added 66 net new followers.'},
-    {id:'B3',name:'Email open rate / click-through rate',baseline:22.54,blabel:'22.54% open / 2.54% CTR',current:24.4,clabel:'24.4% open / 3.7% CTR (YTD)',target:24,tlabel:'24% open / 3% CTR',unit:'%',owner:'Rosemary',freq:'Quarterly',
-     status:'good',pct:100,note:'Both metrics exceed targets: 24.4% open rate (goal: 24%) and 3.7% CTR (goal: 3%). Q1 was 24.6%/4.0%.'},
+    {id:'B1',name:'Website page visits',baseline:1885,blabel:'8,384 in FY25 (1,885 in Q1)',current:14045,clabel:'14,045 visits (YTD)',q:[4503,5229,4313],target:6300,tlabel:'6,300 through Q3 (700/mo)',unit:'',owner:'Tany',freq:'Quarterly',
+     status:'good',pct:100,note:'14,045 page visits through Q3 — more than double the 6,300 target (700/month) and already well past all of FY25 (8,384).'},
+    {id:'B2',name:'Social media followers',baseline:3690,blabel:'3,690 FY25',current:4041,clabel:'4,041 followers',qtxt:'New followers — Q1: +173 · Q2: +66 · Q3: +112',target:4000,tlabel:'4,000',unit:'',owner:'Tany',freq:'Quarterly',
+     status:'good',pct:100,note:'4,000-follower goal reached — 351 new followers across Facebook and Instagram this year.'},
+    {id:'B3',name:'Email open rate / click-through rate',baseline:22.54,blabel:'22.54% open / 2.54% CTR',current:23.1,clabel:'23.1% open / 3.8% CTR (avg.)',qtxt:'Q1: 24.6% / 4.0% · Q2: 24.3% / 3.6% · Q3: 20.3% / 3.9%',target:24,tlabel:'24% open / 3% CTR',unit:'%',owner:'Rosemary',freq:'Quarterly',
+     status:'warn',atLeast:true,note:'Click-through rate (3.8%) beats the 3% goal. Open rate averages 23.1% — just under the 24% goal after dipping to 20.3% in Q3.'},
   ],
 };
 
-// Financial data — now includes Q1, Q2, and YTD
+// Financial data — FY26 Q1–Q3, YTD, and FY25 Q1–Q3 for comparison
 const FIN = {
-  // YoY headline figures
-  ytdInc: 259082, ytdExp: 267165, ytdNet: -8083,
-  q1Inc: 172672, q1Exp: 116149, q1Net: 56524,
-  q2Inc: 86409,  q2Exp: 151016, q2Net: -64607,
-  tgtInc: 583000, tgtExp: 660105, tgtNet: -77105,
+  q1Inc:172672, q1Exp:116149, q1Net:56524,
+  q2Inc:86409,  q2Exp:151016, q2Net:-64607,
+  q3Inc:233325, q3Exp:211891, q3Net:21434,
+  ytdInc:492407, ytdExp:479056, ytdNet:13351,
+  lyInc:428394, lyExp:363143, lyNet:65251,
+  tgtInc:583000, tgtExp:660105, tgtNet:-77105,
 };
 
-// Town distribution data
+// Town distribution data (zone: 1 = Zone 1, 0 = outside Zone 1)
 const TOWNS = [
-  {town:'Amesbury',     zone:1, q1:58,   q2:56,   sq1:1, sq2:2, pq1:'Food is Medicine', pq2:'Our Neighbors Table; Food is Medicine'},
-  {town:'Georgetown',   zone:1, q1:0,    q2:314,  sq1:0, sq2:1, pq1:'', pq2:'Georgetown COA'},
-  {town:'Groveland',    zone:1, q1:0,    q2:870,  sq1:0, sq2:1, pq1:'', pq2:'Groveland COA'},
-  {town:'Haverhill',    zone:1, q1:5811, q2:6474, sq1:1, sq2:3, pq1:'Sacred Hearts', pq2:'Sacred Hearts; Community Action Inc.; UUCH Community Meal Program'},
-  {town:'Merrimac',     zone:1, q1:0,    q2:230,  sq1:0, sq2:1, pq1:'', pq2:'Merrimac COA'},
-  {town:'Methuen',      zone:1, q1:83,   q2:83,   sq1:1, sq2:1, pq1:'Food is Medicine', pq2:'Food is Medicine'},
-  {town:'Newbury',      zone:1, q1:4192, q2:3886, sq1:1, sq2:1, pq1:'Newbury Food Pantry', pq2:'Newbury Food Pantry'},
-  {town:'Newburyport',  zone:1, q1:749,  q2:2547, sq1:1, sq2:2, pq1:'Among Friends Meal Program', pq2:'Among Friends Meal Program; IC Breaking Bread Meal Program'},
-  {town:'Rowley',       zone:1, q1:0,    q2:0,    sq1:0, sq2:0, pq1:'', pq2:''},
-  {town:'Salem',        zone:2, q1:2396, q2:300,  sq1:1, sq2:1, pq1:'Pequot Highlands Residence', pq2:'Pequot Highlands Residence'},
-  {town:'Salisbury',    zone:1, q1:3960, q2:1917, sq1:2, sq2:2, pq1:'Pettengill House Food Pantry; Our Neighbors Table', pq2:'Pettengill House Food Pantry; Our Neighbors Table'},
-  {town:'West Newbury', zone:1, q1:115,  q2:0,    sq1:1, sq2:1, pq1:'West Newbury Food Pantry', pq2:'West Newbury Food Pantry'},
+  {town:'Amesbury',     zone:1, q1:58,   q2:114,  q3:439,    sq3:2, pq3:'Our Neighbors Table; Food is Medicine'},
+  {town:'Georgetown',   zone:1, q1:0,    q2:314,  q3:2737.5, sq3:1, pq3:'Georgetown COA'},
+  {town:'Groveland',    zone:1, q1:0,    q2:870,  q3:3455,   sq3:1, pq3:'Groveland COA'},
+  {town:'Haverhill',    zone:1, q1:5811, q2:6474, q3:7653,   sq3:3, pq3:'Sacred Hearts; Community Action Inc.; UUCH Community Meal Program'},
+  {town:'Merrimac',     zone:1, q1:0,    q2:320,  q3:1340,   sq3:1, pq3:'Merrimac COA'},
+  {town:'Methuen',      zone:0, q1:83,   q2:124,  q3:95,     sq3:1, pq3:'Food is Medicine'},
+  {town:'Newbury',      zone:1, q1:4192, q2:4142, q3:4181,   sq3:1, pq3:'Newbury Food Pantry'},
+  {town:'Newburyport',  zone:1, q1:749,  q2:2281, q3:6002,   sq3:4, pq3:'Among Friends Meal Program; IC Breaking Bread Meal Program; Newburyport COA; Heritage House'},
+  {town:'Rowley',       zone:1, q1:0,    q2:0,    q3:3108,   sq3:1, pq3:'Rowley COA', resumed:true},
+  {town:'Salem',        zone:0, q1:2396, q2:300,  q3:0,      sq3:0, pq3:''},
+  {town:'Salisbury',    zone:1, q1:3960, q2:3940, q3:8044,   sq3:2, pq3:'Pettengill House Food Pantry; Our Neighbors Table'},
+  {town:'West Newbury', zone:1, q1:115,  q2:0,    q3:99,     sq3:1, pq3:'West Newbury Food Pantry'},
 ];
+TOWNS.forEach(t=>t.ytd=t.q1+t.q2+t.q3);
 
 /* ---------- persistence ---------- */
-const LS_KEY='nns_dashboard_overrides_v2';
+// New key for the Q3 release: values typed into "Update" boxes on the earlier
+// version are ignored, so everyone sees the Q3 figures built into this file.
+const LS_KEY='nns_dashboard_overrides_fy26q3';
 let overrides = {};
 try{ overrides = JSON.parse(localStorage.getItem(LS_KEY)||'{}'); }catch(e){ overrides={}; }
 function persist(){ try{ localStorage.setItem(LS_KEY, JSON.stringify(overrides)); }catch(e){} }
 
-(function(){
-  if(overrides.__lastUpdated){ document.getElementById('lastUpdated').value = overrides.__lastUpdated; }
-  for(const area in KPIS){ KPIS[area].forEach(k=>{
-    const o = overrides[k.id];
-    if(o){ if(o.value!==undefined){ applyValue(k,o.value); } if(o.note!==undefined){ k.note=o.note; } }
-  });}
-})();
-
 /* ---------- helpers ---------- */
-const fmt = n => n.toLocaleString('en-US');
+const fmt = n => Number(n).toLocaleString('en-US');
+const fmtR = n => Math.round(n).toLocaleString('en-US');
 const money = n => (n<0?'-$':'$')+Math.abs(n).toLocaleString('en-US',{maximumFractionDigits:0});
 function statusLabel(s){return {good:'On track',warn:'Needs attention',bad:'Off track',idle:'In progress'}[s];}
 
@@ -582,7 +588,7 @@ function applyValue(k,val){
   const num = parseFloat(String(val).replace(/[^0-9.\-]/g,''));
   if(!isNaN(num)){
     k.current=num;
-    k.clabel = (k.money?'$':'')+fmt(num)+(k.unit==='%'?'%':(k.unit?(' '+k.unit):''));
+    k.clabel = (k.money?'$':'')+(k.dec?num.toFixed(2):fmt(num))+(k.unit==='%'?'%':(k.unit?(' '+k.unit):''));
   } else {
     k.clabel = String(val); k.current=undefined;
   }
@@ -592,12 +598,21 @@ function applyValue(k,val){
     } else if(k.atLeast){
       k.status = k.current>=k.target ? 'good' : (k.current>=k.target*0.9?'warn':'bad');
     } else {
-      k.pct = Math.round(k.current/k.target*100);
-      if(k.annual){ k.status = k.pct>=40?'good':(k.pct>=25?'warn':'bad'); }
+      k.pct = Math.round(k.current/k.target*1000)/10;
+      // Q3 benchmarks: annual cumulative goals 65% / 45%; count goals 90% / 45%
+      if(k.annual){ k.status = k.pct>=65?'good':(k.pct>=45?'warn':'bad'); }
       else { k.status = k.pct>=90?'good':(k.pct>=45?'warn':'bad'); }
     }
   }
 }
+
+(function(){
+  if(overrides.__lastUpdated){ document.getElementById('lastUpdated').value = overrides.__lastUpdated; }
+  for(const area in KPIS){ KPIS[area].forEach(k=>{
+    const o = overrides[k.id];
+    if(o){ if(o.value!==undefined){ applyValue(k,o.value); } if(o.note!==undefined){ k.note=o.note; } }
+  });}
+})();
 
 /* ---------- build tabs ---------- */
 const tabsEl=document.getElementById('tabs');
@@ -618,6 +633,12 @@ function switchTab(id){
 }
 
 /* ---------- card rendering ---------- */
+function qLine(k){
+  if(k.qtxt) return k.qtxt;
+  if(!k.q) return '';
+  const f=v=>(k.money?'$':'')+(k.dec?v.toFixed(2):fmt(v))+(k.unit==='%'?'%':'');
+  return k.q.map((v,i)=>'Q'+(i+1)+': '+f(v)).join(' &middot; ')+(k.cum?' <span style="opacity:.8">(running total)</span>':'');
+}
 function cardHTML(k){
   const sc='s-'+k.status;
   let body='';
@@ -628,6 +649,13 @@ function cardHTML(k){
         '<div class="mb-row"><span class="mb-label">'+b.l+'</span>'+
         '<span class="mb-track"><span class="mb-fill" style="background:'+b.c+';width:'+(b.v/tot*100)+'%"></span></span>'+
         '<span class="mb-val">'+b.v+'</span></div>').join('')+'</div>';
+  } else if(k.type==='qbreak'){
+    const totals=[0,1,2].map(i=>k.levels.reduce((s,l)=>s+l.q[i],0));
+    body='<div class="kpi-value">'+totals[2]+'<span class="unit">donors in Q3</span></div>'+
+      '<div class="kpi-sub">Target: to be set</div>'+
+      '<table class="qb-table"><thead><tr><th>Level</th><th>Q1</th><th>Q2</th><th>Q3</th></tr></thead><tbody>'+
+      k.levels.map(l=>'<tr><td><span class="qb-dot" style="background:'+l.c+'"></span>'+l.l+'</td>'+l.q.map(v=>'<td>'+v+'</td>').join('')+'</tr>').join('')+
+      '<tr class="qb-tot"><td>Total donors</td>'+totals.map(v=>'<td>'+v+'</td>').join('')+'</tr></tbody></table>';
   } else if(k.type==='fraction'){
     body='<div class="kpi-value">'+k.num+'<span class="unit">of '+k.den+'</span></div>'+
       '<div class="kpi-sub">complete &middot; '+(k.den-k.num)+' in development</div>'+
@@ -639,7 +667,8 @@ function cardHTML(k){
     const valTxt = k.clabel || ((k.money?'$':'')+fmt(k.current)+(k.unit==='%'?'%':''));
     body='<div class="kpi-value">'+valTxt+'</div>'+
       '<div class="kpi-sub">Baseline: '+k.blabel+' &middot; Target: '+k.tlabel+'</div>';
-    if(k.q1!=null&&k.q2!=null) body+='<div class="kpi-sub" style="margin-top:2px">Q1: '+(k.money?'$':'')+fmt(k.q1)+' &middot; Q2: '+(k.money?'$':'')+fmt(k.q2)+'</div>';
+    const ql=qLine(k);
+    if(ql) body+='<div class="kpi-sub" style="margin-top:2px">'+ql+'</div>';
     if(k.trend){
       body+=barHTML(Math.min(100,Math.round(k.current)),null,k.status,k.current+'% retained',null);
     } else if(k.lower){
@@ -647,7 +676,9 @@ function cardHTML(k){
     } else if(k.atLeast){
       body+=barHTML(Math.min(140,Math.round(k.current/k.target*100)),Math.round(k.target/Math.max(k.current,k.target)*100),k.status,k.current+'%','floor '+k.target+'%');
     } else if(k.pct!=null){
-      body+=barHTML(Math.min(100,k.pct),null,k.status,k.pct+'% of target',k.annual?'Annual goal':'');
+      const shown = k.target ? Math.round(k.current/k.target*1000)/10 : k.pct;
+      const pctTxt = (shown%1===0?shown:shown.toFixed(1))+'% of target';
+      body+=barHTML(Math.min(100,k.pct),null,k.status,pctTxt,k.annual?'Annual goal':'');
     }
   }
   return '<div class="card '+sc+'" data-id="'+k.id+'">'+
@@ -661,8 +692,9 @@ function cardHTML(k){
 }
 function barHTML(pct,targetPct,status,leftTxt,rightTxt){
   const w=Math.max(0,Math.min(100,pct));
+  const barColor={good:'#8fb339',warn:'#e8a838',bad:'#c0563f',idle:'#9a9387'}[status]||'#9a9387';
   return '<div class="bar-wrap"><div class="bar-meta"><b>'+(leftTxt||(pct+'%'))+'</b><span>'+(rightTxt||'Target')+'</span></div>'+
-    '<div class="bar-track"><span class="bar-fill" data-w="'+w+'" style="width:'+w+'%"></span>'+
+    '<div class="bar-track"><span class="bar-fill" data-w="'+w+'" style="width:'+w+'%;background:'+barColor+'"></span>'+
     (targetPct?'<span class="target-line" style="left:'+Math.min(100,targetPct)+'%"></span>':'')+
     '</div></div>';
 }
@@ -672,25 +704,25 @@ const mainEl=document.getElementById('main');
 
 // --- Overview ---
 const ovScore = [
-  {area:'Volunteers',id:'vol',color:'#8fb339',val:'71',u:'',label:'Active volunteers (YTD)',tgt:'Target: 61 — exceeded!'},
-  {area:'Zone 1 Expansion',id:'zone',color:'#4a7c59',val:'33,526',u:'lbs',label:'Produce delivered (YTD)',tgt:'Target: 90,000 lbs'},
-  {area:'Program Evaluation',id:'eval',color:'#4a7c59',val:'$2.51',u:'/lb',label:'Cost per pound (YTD)',tgt:'Target: ≤ $2.80 — on track'},
-  {area:'Fundraising',id:'fund',color:'#e8a838',val:'$235,111',u:'',label:'Raised (YTD)',tgt:'Target: $660,105 (36%)'},
-  {area:'Branding',id:'brand',color:'#8fb339',val:'9,732',u:'',label:'Website visits (YTD)',tgt:'Target: 4,200/half — exceeded!'},
-  {area:'Financial',id:'fin',color:'#e8a838',val:'-$8,083',u:'',label:'Net operating income (YTD)',tgt:'FY26 target: -$77,105 (planned)'},
+  {area:'Volunteers',id:'vol',color:'#8fb339',val:'182',u:'',label:'Volunteers engaged (YTD)',tgt:'Target: 61 — exceeded!'},
+  {area:'Zone 1 Expansion',id:'zone',color:'#8fb339',val:'73,397',u:'lbs',label:'Produce delivered (YTD)',tgt:'Target: 90,000 lbs (82%)'},
+  {area:'Program Evaluation',id:'eval',color:'#8fb339',val:'$2.44',u:'/lb',label:'Cost per pound (YTD avg.)',tgt:'Target: ≤ $2.80 — on track'},
+  {area:'Fundraising',id:'fund',color:'#e8a838',val:'$427,992',u:'',label:'Raised (YTD)',tgt:'Target: $660,105 (64.8%)'},
+  {area:'Branding',id:'brand',color:'#8fb339',val:'14,045',u:'',label:'Website visits (YTD)',tgt:'Target: 6,300 through Q3 — exceeded!'},
+  {area:'Financial',id:'fin',color:'#8fb339',val:'$13,351',u:'',label:'Net operating income (YTD)',tgt:'FY26 budget: -$77,105 (planned draw)'},
 ];
 let ovHTML='<div class="panel active" id="p-overview">'+
   '<div class="panel-head"><div class="title-wrap">'+
     '<div class="eyebrow">FY26 at a glance</div>'+
-    '<h2>Where we stand at midyear</h2>'+
-    '<p class="lede">The headline metric from each strategic focus area through Q2 FY26 (January–June 2026). Tap any tile to open the full section.</p>'+
+    '<h2>Where we stand after three quarters</h2>'+
+    '<p class="lede">The headline metric from each strategic focus area through Q3 FY26 (January–September 2026). Tap any tile to open the full section.</p>'+
   '</div></div>'+
-  '<div class="hero"><h3>Through Q2 FY26 we delivered <em>33,526 lbs</em> of fresh produce across <em>12 towns</em>, raised <em>$235,111</em>, and expanded to <em>4 new VEGOUT sites</em> — exceeding the Zone 1 expansion goal at midyear.</h3>'+
+  '<div class="hero"><h3>Through Q3 FY26 we delivered <em>73,397 lbs</em> of fresh produce across <em>12 towns</em> — already more than all of FY25 — raised <em>$427,992</em>, and engaged <em>182 volunteers</em>.</h3>'+
     '<div class="hero-stats">'+
-      '<div class="hero-stat"><div class="n">71</div><div class="l">active volunteers — target of 61 exceeded</div></div>'+
-      '<div class="hero-stat"><div class="n">4 / 3</div><div class="l">new Zone 1 sites (target exceeded)</div></div>'+
-      '<div class="hero-stat"><div class="n">$2.51</div><div class="l">cost per pound — under $2.80 ceiling</div></div>'+
-      '<div class="hero-stat"><div class="n">47.4%</div><div class="l">donor retention, up from 37%</div></div>'+
+      '<div class="hero-stat"><div class="n">182</div><div class="l">volunteers — nearly 3× the goal of 61</div></div>'+
+      '<div class="hero-stat"><div class="n">71 / 65</div><div class="l">Farm SHARE memberships — goal exceeded</div></div>'+
+      '<div class="hero-stat"><div class="n">$2.44</div><div class="l">cost per pound — under $2.80 ceiling</div></div>'+
+      '<div class="hero-stat"><div class="n">69.4%</div><div class="l">grant success rate — above 50% goal</div></div>'+
     '</div></div>'+
   '<div class="scorecards">'+
     ovScore.map(s=>'<div class="sc" onclick="switchTab(\''+s.id+'\')">'+
@@ -726,89 +758,96 @@ AREAS.filter(a=>a.id!=='overview'&&a.id!=='fin'&&a.id!=='ref'&&a.id!=='town').fo
 const F=FIN;
 function deltaPill(old,nw,goodUp){
   const d=nw-old; const up=d>=0; const good=goodUp?up:!up;
-  return '<span class="t-delta '+(good?'delta-up':'delta-down')+'">'+(up?'▲':'▼')+' '+money(Math.abs(d))+'</span>';
+  return '<span class="t-delta '+(good?'delta-up':'delta-down')+'">'+(up?'▲':'▼')+' '+money(Math.abs(d))+' vs. FY25</span>';
+}
+function trio(label,ytd,q1,q2,q3,ly,goodUp,color){
+  return '<div class="trio"><div class="t-label">'+label+' · YTD</div><div class="t-val"'+(color?' style="color:'+color+'"':'')+'>'+money(ytd)+'</div>'+
+    '<div style="margin-top:6px">'+deltaPill(ly,ytd,goodUp)+'</div>'+
+    '<div style="font-size:12px;color:var(--ink-faint);margin-top:6px">Q1: '+money(q1)+' &middot; Q2: '+money(q2)+' &middot; Q3: '+money(q3)+'</div>'+
+    '<div style="font-size:12px;color:var(--ink-faint);margin-top:2px">Q1–Q3 FY25: '+money(ly)+'</div></div>';
 }
 const finHTML='<div class="panel" id="p-fin">'+
   '<div class="panel-head"><div class="title-wrap">'+
     '<div class="eyebrow">Financial Health</div><h2>Financial</h2>'+
-    '<p class="lede">FY26 year-to-date actuals (Q1 + Q2) compared to the full-year budget targets. Quarterly breakdown included.</p>'+
+    '<p class="lede">FY26 year-to-date actuals (Q1–Q3, January–September 2026) compared to the full-year budget and to the same period in FY25.</p>'+
   '</div></div>'+
   '<div class="kpi-trio">'+
-    '<div class="trio"><div class="t-label">Total Income · YTD</div><div class="t-val">'+money(F.ytdInc)+'</div>'+
-      '<div style="font-size:12px;color:var(--ink-faint);margin-top:6px">Q1: '+money(F.q1Inc)+' &middot; Q2: '+money(F.q2Inc)+'</div></div>'+
-    '<div class="trio"><div class="t-label">Total Expenses · YTD</div><div class="t-val">'+money(F.ytdExp)+'</div>'+
-      '<div style="font-size:12px;color:var(--ink-faint);margin-top:6px">Q1: '+money(F.q1Exp)+' &middot; Q2: '+money(F.q2Exp)+'</div></div>'+
-    '<div class="trio"><div class="t-label">Net Operating Income · YTD</div><div class="t-val" style="color:var(--red)">'+money(F.ytdNet)+'</div>'+
-      '<div style="font-size:12px;color:var(--ink-faint);margin-top:6px">Q1: '+money(F.q1Net)+' &middot; Q2: '+money(F.q2Net)+'</div></div>'+
+    trio('Total Income',F.ytdInc,F.q1Inc,F.q2Inc,F.q3Inc,F.lyInc,true)+
+    trio('Total Expenses',F.ytdExp,F.q1Exp,F.q2Exp,F.q3Exp,F.lyExp,false)+
+    trio('Net Operating Income',F.ytdNet,F.q1Net,F.q2Net,F.q3Net,F.lyNet,true,'var(--green)')+
   '</div>'+
-  '<div class="fin-note"><span class="ic">🌱</span><div><b>Context on Q2 and the net operating deficit:</b> Q2 expenses exceeded income by $64,607, primarily due to the seasonal launch of Farm SHARE ($23,340 in food costs) and higher program spending. This was anticipated — the FY26 budget plans a -$77,105 full-year deficit as a strategic draw on reserves to fund program growth. YTD net of -$8,083 is well ahead of the budgeted pace.</div></div>'+
+  '<div class="fin-note"><span class="ic">🌱</span><div><b>Context on net operating income:</b> Through Q3, income exceeded expenses by $13,351. The FY26 budget plans a full-year deficit of -$77,105 as a strategic draw on reserves to fund program growth, so we are well ahead of the budgeted pace. Q2 ran a seasonal deficit (-$64,607) as Farm SHARE launched and program spending ramped up; strong Q1 and Q3 results offset it. Expenses are up from FY25 as programs have grown — food costs alone are up 54% over the same period last year.</div></div>'+
   '<div class="fin-grid" style="margin-top:18px">'+
-    '<div class="chart-card"><h4>Q1 vs. Q2 — Income, Expenses, Net</h4><div class="ch-sub">Quarter-by-quarter comparison of the three headline figures.</div><div class="chart-box"><canvas id="chYoY"></canvas></div></div>'+
-    '<div class="chart-card"><h4>Income mix · YTD</h4><div class="ch-sub">Where year-to-date income came from.</div><div class="chart-box"><canvas id="chMix"></canvas></div></div>'+
+    '<div class="chart-card"><h4>Quarter by quarter — Income, Expenses, Net</h4><div class="ch-sub">Q1, Q2, and Q3 FY26 side by side.</div><div class="chart-box"><canvas id="chYoY"></canvas></div></div>'+
+    '<div class="chart-card"><h4>Income mix · YTD</h4><div class="ch-sub">Grants, donations, and program fees, January–September.</div><div class="chart-box"><canvas id="chMix"></canvas></div></div>'+
   '</div>'+
-  '<div class="chart-card"><h4>YTD actual vs. FY26 annual target</h4><div class="ch-sub">Progress against full-year budget at midyear (50% benchmark).</div><div class="chart-box" style="height:360px"><canvas id="chTarget"></canvas></div></div>'+
-  '<div class="chart-card"><h4>Line-item detail</h4><div class="ch-sub">FY26 YTD P&amp;L (actual vs. budget vs. last year) plus the balance sheet summary.</div>'+
+  '<div class="chart-card"><h4>YTD actual vs. FY26 annual target</h4><div class="ch-sub">Progress against the full-year budget after three quarters (75% benchmark).</div><div class="chart-box" style="height:360px"><canvas id="chTarget"></canvas></div></div>'+
+  '<div class="chart-card"><h4>Line-item detail</h4><div class="ch-sub">FY26 YTD P&amp;L (actual vs. budget vs. the same period last year) plus the balance sheet summary.</div>'+
     '<div class="fin-wrap">'+finTable()+'</div>'+
-    '<div class="hint" style="margin-top:12px;line-height:1.5">% Income/Expense shows each line as a share of Total Income (income lines) or Total Expenses (expense lines). Balance-sheet figures are from the Q1 FY26 balance sheet summary (latest available); no budget is tracked for balance-sheet lines.</div></div>'+
+    '<div class="hint" style="margin-top:12px;line-height:1.5">% Income/Expense shows each line as a share of Total Income (income lines) or Total Expenses (expense lines). Line items do not add up exactly to the totals: Total Income also includes smaller items such as event ticket sales and interest, and Total Expenses includes fundraising costs. Balance-sheet figures compare Sep 30, 2026 with Sep 30, 2025. Balance-sheet net income for FY26 to date ($12,905) differs slightly from net operating income ($13,351) because it includes non-operating items such as depreciation.</div></div>'+
   '</div>';
 mainEl.insertAdjacentHTML('beforeend',finHTML);
 
 // --- Town distribution panel ---
-const tQ1=TOWNS.reduce((s,t)=>s+t.q1,0), tQ2=TOWNS.reduce((s,t)=>s+t.q2,0);
-const tSitesQ2=TOWNS.reduce((s,t)=>s+t.sq2,0);
-const newTowns=TOWNS.filter(t=>t.q1===0&&t.q2>0).length;
-function growthChip(q1,q2){
-  if(q1===0&&q2>0) return '<span class="growth-chip growth-new">New</span>';
-  if(q1===0&&q2===0) return '<span style="color:var(--ink-faint)">—</span>';
-  const d=Math.round((q2-q1)/q1*100);
+const tQ1=TOWNS.reduce((s,t)=>s+t.q1,0), tQ2=TOWNS.reduce((s,t)=>s+t.q2,0), tQ3=TOWNS.reduce((s,t)=>s+t.q3,0);
+const tYTD=tQ1+tQ2+tQ3;
+const tSitesQ3=TOWNS.reduce((s,t)=>s+t.sq3,0);
+const townsServed=TOWNS.filter(t=>t.ytd>0).length;
+function growthChip(t){
+  const a=t.q2, b=t.q3;
+  if(a===0&&b>0) return '<span class="growth-chip growth-new">'+'Resumed'+'</span>';
+  if(a===0&&b===0) return '<span style="color:var(--ink-faint)">—</span>';
+  if(b===0) return '<span class="growth-chip growth-pause">No Q3 distribution</span>';
+  const d=Math.round((b-a)/a*100);
   return '<span class="growth-chip '+(d>=0?'growth-up':'growth-down')+'">'+(d>=0?'▲':'▼')+' '+Math.abs(d)+'%</span>';
 }
+const qGrowth=Math.round((tQ3-tQ2)/tQ2*100);
 const townHTML='<div class="panel" id="p-town">'+
   '<div class="panel-head"><div class="title-wrap">'+
     '<div class="eyebrow">Distribution by Town</div><h2>Where the food goes</h2>'+
-    '<p class="lede">Pounds of fresh produce distributed by town and partner across the North Shore, Q1 and Q2 FY26.</p>'+
+    '<p class="lede">Pounds of fresh produce distributed by town and partner across the North Shore, Q1–Q3 FY26.</p>'+
   '</div></div>'+
   '<div class="town-summary">'+
-    '<div class="town-stat"><div class="ts-val">'+fmt(tQ1+tQ2)+'</div><div class="ts-label">Total lbs distributed (YTD)</div></div>'+
-    '<div class="town-stat"><div class="ts-val">'+TOWNS.length+'</div><div class="ts-label">Towns served</div></div>'+
-    '<div class="town-stat"><div class="ts-val">'+tSitesQ2+'</div><div class="ts-label">Active sites (Q2)</div></div>'+
-    '<div class="town-stat"><div class="ts-val">'+newTowns+'</div><div class="ts-label">New towns added in Q2</div></div>'+
+    '<div class="town-stat"><div class="ts-val">'+fmtR(tYTD)+'</div><div class="ts-label">Total lbs distributed (YTD)</div></div>'+
+    '<div class="town-stat"><div class="ts-val">'+townsServed+'</div><div class="ts-label">Towns served this year</div></div>'+
+    '<div class="town-stat"><div class="ts-val">'+tSitesQ3+'</div><div class="ts-label">Active sites (Q3)</div></div>'+
+    '<div class="town-stat"><div class="ts-val">+'+qGrowth+'%</div><div class="ts-label">Pounds growth, Q2 → Q3</div></div>'+
   '</div>'+
-  '<div class="chart-card"><h4>Pounds distributed by town</h4><div class="ch-sub">Q1 (Jan–Mar) vs. Q2 (Apr–Jun) — sorted by total volume.</div><div class="chart-box" style="height:380px"><canvas id="chTown"></canvas></div></div>'+
-  '<div class="chart-card"><h4>Town detail</h4><div class="ch-sub">Volume, sites, and partners per town. Growth shows Q1→Q2 change.</div>'+
+  '<div class="chart-card"><h4>Pounds distributed by town</h4><div class="ch-sub">Q1 (Jan–Mar), Q2 (Apr–Jun), and Q3 (Jul–Sep) stacked — sorted by year-to-date total.</div><div class="chart-box" style="height:400px"><canvas id="chTown"></canvas></div></div>'+
+  '<div class="chart-card"><h4>Town detail</h4><div class="ch-sub">Volume, sites, and partners per town. Growth shows the Q2 → Q3 change.</div>'+
     '<div class="fin-wrap"><table class="town-table"><thead><tr>'+
-      '<th>Town</th><th>Zone</th><th class="num">Q1 lbs</th><th class="num">Q2 lbs</th><th class="num">YTD lbs</th><th>Growth</th><th class="num">Sites (Q2)</th><th>Partners (Q2)</th>'+
+      '<th>Town</th><th>Zone</th><th class="num">Q1 lbs</th><th class="num">Q2 lbs</th><th class="num">Q3 lbs</th><th class="num">YTD lbs</th><th>Growth</th><th class="num">Sites (Q3)</th><th>Partners (Q3)</th>'+
     '</tr></thead><tbody>'+
-    TOWNS.slice().sort((a,b)=>(b.q1+b.q2)-(a.q1+a.q2)).map(t=>{
-      const isNew=t.q1===0&&t.q2>0;
+    TOWNS.slice().sort((a,b)=>b.ytd-a.ytd).map(t=>{
       return '<tr>'+
-        '<td class="town-name">'+t.town+(isNew?'<span class="new-tag">New Q2</span>':'')+'</td>'+
-        '<td><span class="zone-badge'+(t.zone===2?' z2-badge':'')+'">Zone '+t.zone+'</span></td>'+
-        '<td class="num">'+fmt(t.q1)+'</td><td class="num">'+fmt(t.q2)+'</td>'+
-        '<td class="num" style="font-weight:700">'+fmt(t.q1+t.q2)+'</td>'+
-        '<td>'+growthChip(t.q1,t.q2)+'</td>'+
-        '<td class="num">'+t.sq2+'</td>'+
-        '<td class="partners">'+(t.pq2||'—').replace(/;/g,'; ')+'</td></tr>';
+        '<td class="town-name">'+t.town+(t.resumed?'<span class="new-tag">Returning partner</span>':'')+'</td>'+
+        '<td><span class="zone-badge'+(t.zone===1?'':' z2-badge')+'">'+(t.zone===1?'Zone 1':'Outside Zone 1')+'</span></td>'+
+        '<td class="num">'+fmtR(t.q1)+'</td><td class="num">'+fmtR(t.q2)+'</td><td class="num">'+fmtR(t.q3)+'</td>'+
+        '<td class="num" style="font-weight:700">'+fmtR(t.ytd)+'</td>'+
+        '<td>'+growthChip(t)+'</td>'+
+        '<td class="num">'+t.sq3+'</td>'+
+        '<td class="partners">'+(t.pq3||'—')+'</td></tr>';
     }).join('')+
-    '<tr class="tot"><td>Total</td><td></td><td class="num">'+fmt(tQ1)+'</td><td class="num">'+fmt(tQ2)+'</td><td class="num">'+fmt(tQ1+tQ2)+'</td><td>'+growthChip(tQ1,tQ2)+'</td><td class="num">'+tSitesQ2+'</td><td></td></tr>'+
+    '<tr class="tot"><td>Total</td><td></td><td class="num">'+fmtR(tQ1)+'</td><td class="num">'+fmtR(tQ2)+'</td><td class="num">'+fmtR(tQ3)+'</td><td class="num">'+fmtR(tYTD)+'</td><td>'+growthChip({q2:tQ2,q3:tQ3})+'</td><td class="num">'+tSitesQ3+'</td><td></td></tr>'+
     '</tbody></table></div>'+
-    '<div class="hint" style="margin-top:10px">Town-level totals ('+fmt(tQ1+tQ2)+' lbs) differ slightly from the Z1 KPI total (33,526 lbs) — the gap likely reflects sites not yet in the town breakdown or rounding.</div>'+
+    '<div class="hint" style="margin-top:10px">Town totals match the pounds-distributed KPI (Z1). Totals include Methuen and Salem, which are outside Zone 1. Rowley COA is a partner from prior years whose distribution resumed in Q3.</div>'+
   '</div></div>';
 mainEl.insertAdjacentHTML('beforeend',townHTML);
 
 // --- Reference panel ---
 const RUBRIC=[
   {k:'good',c:'#8fb339',name:'On track',
-   d:'At or ahead of expected pace. <b>Cumulative targets</b> (lbs, dollars) at or above ~40% at midyear; <b>count targets</b> at or above ~90% of FY26 goal; <b>threshold metrics</b> (cost/lb, grant rate) meeting or beating the goal.'},
+   d:'At or ahead of expected pace. <b>Annual cumulative goals</b> (lbs, dollars) at or above 65% after Q3; <b>count goals</b> at or above 90% of the FY26 goal; <b>threshold metrics</b> (cost/lb, grant rate, email rate) meeting or beating the goal.'},
   {k:'warn',c:'#e8a838',name:'Needs attention',
-   d:'Behind pace but recoverable. Cumulative targets at <b>25–40%</b> at midyear; count targets at <b>45–90%</b>; or within ~10% of a threshold or cost ceiling.'},
+   d:'Behind pace but recoverable. Annual cumulative goals at <b>45–65%</b> after Q3; count goals at <b>45–90%</b>; or within ~10% of a threshold or cost ceiling.'},
   {k:'bad',c:'#c0563f',name:'Off track',
-   d:'Well behind pace and likely to miss without intervention. Cumulative targets <b>under 25%</b> at midyear; count targets <b>under 45%</b>; or more than ~10% past a threshold/ceiling.'},
+   d:'Well behind pace and likely to miss without intervention. Annual cumulative goals <b>under 45%</b> after Q3; count goals <b>under 45%</b>; or more than ~10% past a threshold/ceiling.'},
   {k:'idle',c:'#9a9387',name:'In progress / not tracking',
    d:'No comparable result yet — <b>annual-only</b> metrics reported at year-end, targets still <b>to be defined</b>, or tracking not yet established.'},
 ];
-function q1Display(k){
-  if(k.type==='breakdown') return k.breakdown.map(b=>b.v).join(' / ');
+function ytdDisplay(k){
+  if(k.type==='breakdown') return k.breakdown.map(b=>b.l+' '+b.v).join(' / ');
+  if(k.type==='qbreak') return 'Q3: '+k.levels.map(l=>l.q[2]).join(' / ');
   if(k.type==='fraction') return k.num+' of '+k.den;
   if(k.annualHold) return 'Annual — reported year-end';
   return k.clabel || '—';
@@ -822,7 +861,7 @@ let fwBody='';
     fwBody+='<tr>'+
       '<td class="fw-kpi">'+k.name+'</td>'+
       '<td>'+(k.blabel||'Tracking in progress')+'</td>'+
-      '<td class="num">'+q1Display(k)+'</td>'+
+      '<td class="num">'+ytdDisplay(k)+'</td>'+
       '<td>'+(k.tlabel||'To be defined')+'</td>'+
       '<td>'+k.owner+'</td>'+
       '<td>'+k.freq+'</td>'+
@@ -838,33 +877,33 @@ const refHTML='<div class="panel" id="p-ref">'+
   '<div class="rubric">'+RUBRIC.map(r=>
     '<div class="rub r-'+r.k+'"><div class="r-name"><span class="r-swatch" style="background:'+r.c+'"></span>'+r.name+'</div>'+
     '<div class="r-desc">'+r.d+'</div></div>').join('')+'</div>'+
-  '<div class="hint" style="margin:0 2px 22px">Pace benchmarks are guidelines and can be tuned per metric. Midyear benchmarks use 40%/25% for cumulative and 90%/45% for count targets. &ldquo;Lower is better&rdquo; applies to cost per pound.</div>'+
+  '<div class="hint" style="margin:0 2px 22px">Pace benchmarks are guidelines and can be tuned per metric. After Q3, benchmarks use 65%/45% for annual cumulative goals and 90%/45% for count goals. &ldquo;Lower is better&rdquo; applies to cost per pound. &ldquo;Running total&rdquo; metrics (volunteers, grant success rate) use the latest quarter as the year-to-date value; quarterly metrics are added together, except cost per pound and email rates, which are averaged across quarters.</div>'+
   '<div class="panel-head" style="margin-bottom:14px"><div class="title-wrap">'+
     '<div class="eyebrow">All metrics</div><h2 style="font-size:26px">KPI Framework</h2>'+
     '<p class="lede">Baseline, year-to-date result, target, owner, and status for every tracked KPI.</p></div></div>'+
   '<div class="fw-wrap"><table class="fw-table"><thead><tr>'+
-    '<th>KPI</th><th>FY25 Baseline</th><th class="num">YTD FY26</th><th>FY26 Target</th><th>Owner</th><th>Frequency</th><th>Status</th>'+
+    '<th>KPI</th><th>FY25 Baseline</th><th class="num">YTD FY26 (Q1–Q3)</th><th>FY26 Target</th><th>Owner</th><th>Frequency</th><th>Status</th>'+
     '</tr></thead><tbody>'+fwBody+'</tbody></table></div>'+
   '</div>';
 mainEl.insertAdjacentHTML('beforeend',refHTML);
 
 /* ---------- financial table ---------- */
 function finTable(){
-  const TINC=259082, TEXP=267165;
-  // Q1+Q2 YTD actuals; H1 FY25 as "last year"; FY26 full-year budget
+  const TINC=492407, TEXP=479056;
+  // FY26 Q1–Q3 YTD actuals; FY25 Q1–Q3 as "last year"; FY26 full-year budget
   const P=[
-    {label:'Total Grants',        act:154845, bud:255500, ly:102812, denom:TINC},
-    {label:'Total Donations',     act:100564, bud:302500, ly:50291,  denom:TINC},
-    {label:'Program Fees',        act:3473,   bud:10000,  ly:2102,   denom:TINC},
-    {label:'Total Income',        act:259082, bud:583000, ly:155267, denom:TINC, tot:true, inc:true},
-    {label:'Payroll Expenses',    act:118213, bud:282322, ly:47922,  denom:TEXP, sub:true},
-    {label:'Professional Services',act:20029, bud:39900,  ly:9163,   denom:TEXP, sub:true},
-    {label:'Administration (total)',act:148519,bud:348805,ly:62347,  denom:TEXP, tot:true},
-    {label:'Food Cost – VEGOUT',  act:78026,  bud:218000, ly:30412,  denom:TEXP, sub:true},
-    {label:'Food Cost – Farm SHARE',act:23340,bud:35000,  ly:0,      denom:TEXP, sub:true},
-    {label:'Program Expense (total)',act:108230,bud:287500,ly:32435, denom:TEXP, tot:true},
-    {label:'Total Expenses',      act:267165, bud:660105, ly:98165,  denom:TEXP, tot:true},
-    {label:'Net Operating Income',act:-8083,  bud:-77105, ly:57102,  net:true, tot:true},
+    {label:'Total Grants',          act:212929, bud:255500, ly:138104, denom:TINC},
+    {label:'Total Donations',       act:243288, bud:302500, ly:220767, denom:TINC},
+    {label:'Program Fees',          act:21533,  bud:10000,  ly:37745,  denom:TINC},
+    {label:'Total Income',          act:492407, bud:583000, ly:428394, denom:TINC, tot:true, inc:true},
+    {label:'Payroll Expenses',      act:193676, bud:282322, ly:160202, denom:TEXP, sub:true},
+    {label:'Professional Services', act:33790,  bud:39900,  ly:28356,  denom:TEXP, sub:true},
+    {label:'Administration (total)',act:243298, bud:348805, ly:202245, denom:TEXP, tot:true},
+    {label:'Food Cost – VEGOUT',    act:173279, bud:218000, ly:113960, denom:TEXP, sub:true},
+    {label:'Food Cost – Farm SHARE',act:30360,  bud:35000,  ly:18603,  denom:TEXP, sub:true},
+    {label:'Program Expense (total)',act:215705,bud:287500, ly:148380, denom:TEXP, tot:true},
+    {label:'Total Expenses',        act:479056, bud:660105, ly:363143, denom:TEXP, tot:true},
+    {label:'Net Operating Income',  act:13351,  bud:-77105, ly:65251,  net:true, tot:true},
   ];
   const pct=(n,d)=>(d&&d!==0)?Math.round(n/d*100)+'%':'—';
   const signed=(n,d,expense)=>{
@@ -881,42 +920,45 @@ function finTable(){
       '<td>'+r.label+'</td>'+
       '<td class="num">'+money(r.act)+'</td>'+
       '<td class="num">'+money(r.bud)+'</td>'+
-      '<td class="num">'+pct(r.act,r.bud)+'</td>'+
-      signed(r.act,r.bud,r.denom===TEXP)+
+      '<td class="num">'+(r.net?'—':pct(r.act,r.bud))+'</td>'+
+      (r.net?'<td class="num">—</td>':signed(r.act,r.bud,r.denom===TEXP))+
       '<td class="num">'+money(r.ly)+'</td>'+
       '<td class="num">'+ly(r.act,r.ly)+'</td>'+
       '<td class="num">'+ie(r)+'</td>'+
     '</tr>';
   };
-  // Balance sheet (Q1 FY26 — latest available)
-  const TCA=469824.55, TCL=9469.54, TCA_ly=199951.54, TCL_ly=4403.38;
+  // Balance sheet: Sep 30, 2026 vs Sep 30, 2025
+  const TCA=424209.05, TCL=7472.53, TCA_ly=295808.57, TCL_ly=11319.91;
   const bsRow=(label,act,lyv,opt={})=>{
-    const cls=(opt.tot?'tot ':'')+(opt.ratio?'ratio ':'')+(opt.sub?'indent ':'');
-    const fmtv=v=>opt.ratio?(v.toFixed(1)):money(v);
+    const cls=(opt.tot?'tot ':'')+(opt.sub?'indent ':'');
     return '<tr class="'+cls.trim()+'">'+
       '<td>'+label+'</td>'+
-      '<td class="num">'+fmtv(act)+'</td>'+
+      '<td class="num">'+money(act)+'</td>'+
       '<td class="num">—</td><td class="num">—</td><td class="num">—</td>'+
-      '<td class="num">'+(lyv==null?'—':fmtv(lyv))+'</td>'+
+      '<td class="num">'+(lyv==null?'—':money(lyv))+'</td>'+
       '<td class="num">'+(lyv?Math.round(act/lyv*100)+'%':'—')+'</td>'+
       '<td class="num">—</td></tr>';
   };
   return '<table class="fin-table"><thead><tr>'+
     '<th>P&amp;L (YTD)</th><th class="num">Actual</th><th class="num">FY26 Budget</th><th class="num">% of Budget</th>'+
-    '<th class="num">% +/- Budget</th><th class="num">H1 FY25</th><th class="num">% to LY</th><th class="num">% Inc/Exp</th>'+
+    '<th class="num">% +/- Budget</th><th class="num">Q1–Q3 FY25</th><th class="num">% to LY</th><th class="num">% Inc/Exp</th>'+
     '</tr></thead><tbody>'+
     '<tr class="tot"><td colspan="8" style="border:none;padding-bottom:2px;color:var(--green)">Income</td></tr>'+
     P.slice(0,4).map(row).join('')+
     '<tr class="tot"><td colspan="8" style="border:none;padding:14px 10px 2px;color:var(--green)">Expenses</td></tr>'+
     P.slice(4,11).map(row).join('')+
     row(P[11])+
-    '<tr class="bs-head"><td colspan="8" style="padding-top:16px">Balance Sheet &middot; as of Mar 31, 2026 (latest available)</td></tr>'+
+    '<tr class="bs-head"><td colspan="8" style="padding-top:16px">Balance Sheet &middot; as of Sep 30, 2026 (prior-year column = Sep 30, 2025)</td></tr>'+
     '<tr class="tot"><td colspan="8" style="border:none;padding-bottom:2px;color:var(--green)">Assets</td></tr>'+
-    bsRow('Cash / Investments', 462436.05, 189411.54, {sub:true})+
-    bsRow('Accounts Receivable', 4790.00, 10540.00, {sub:true})+
+    bsRow('Cash / Investments', 383647.55, 261811.71, {sub:true})+
+    bsRow('Accounts Receivable', 39305.00, 33996.86, {sub:true})+
+    bsRow('Prepaid Expenses', 1256.50, null, {sub:true})+
     bsRow('Total Current Assets', TCA, TCA_ly, {tot:true})+
-    '<tr class="tot"><td colspan="8" style="border:none;padding:14px 10px 2px;color:var(--green)">Liabilities</td></tr>'+
+    bsRow('Fixed Assets (net of depreciation)', 57385.43, 75774.63, {sub:true})+
+    bsRow('Total Assets', 481594.48, 371583.20, {tot:true})+
+    '<tr class="tot"><td colspan="8" style="border:none;padding:14px 10px 2px;color:var(--green)">Liabilities &amp; Net Assets</td></tr>'+
     bsRow('Total Current Liabilities', TCL, TCL_ly, {tot:true})+
+    bsRow('Total Net Assets (Equity)', 474121.95, 360263.29, {tot:true})+
     '<tr class="tot ratio"><td>Current Ratio</td><td class="num">'+(TCA/TCL).toFixed(1)+'</td>'+
       '<td class="num">—</td><td class="num">—</td><td class="num">—</td>'+
       '<td class="num">'+(TCA_ly/TCL_ly).toFixed(1)+'</td>'+
@@ -931,14 +973,15 @@ function drawFinCharts(){
   if(typeof Chart==='undefined') return;
   Chart.defaults.font.family="'DM Sans',sans-serif";
   Chart.defaults.color=C.ink;
-  Object.values(charts).forEach(c=>{try{c.destroy()}catch(e){}});
+  ['yoy','mix','tgt'].forEach(n=>{ if(charts[n]) try{charts[n].destroy()}catch(e){} });
 
   charts.yoy=new Chart(document.getElementById('chYoY'),{
     type:'bar',
     data:{labels:['Total Income','Total Expenses','Net Op. Income'],
       datasets:[
-        {label:'Q1 FY26',data:[F.q1Inc,F.q1Exp,F.q1Net],backgroundColor:C.fresh,borderRadius:6,maxBarThickness:40},
-        {label:'Q2 FY26',data:[F.q2Inc,F.q2Exp,F.q2Net],backgroundColor:C.green,borderRadius:6,maxBarThickness:40},
+        {label:'Q1 FY26',data:[F.q1Inc,F.q1Exp,F.q1Net],backgroundColor:C.fresh,borderRadius:6,maxBarThickness:34},
+        {label:'Q2 FY26',data:[F.q2Inc,F.q2Exp,F.q2Net],backgroundColor:C.green,borderRadius:6,maxBarThickness:34},
+        {label:'Q3 FY26',data:[F.q3Inc,F.q3Exp,F.q3Net],backgroundColor:C.amber,borderRadius:6,maxBarThickness:34},
       ]},
     options:{responsive:true,maintainAspectRatio:false,
       plugins:{legend:{position:'bottom',labels:{boxWidth:12,padding:14}},
@@ -946,19 +989,20 @@ function drawFinCharts(){
       scales:{y:{ticks:{callback:v=>'$'+(v/1000)+'k'},grid:{color:C.line}},x:{grid:{display:false}}}}
   });
 
+  const mix=[212929,243288,21533], mixTot=mix.reduce((a,b)=>a+b,0);
   charts.mix=new Chart(document.getElementById('chMix'),{
     type:'doughnut',
-    data:{labels:['Grants','Donations','Program Fees'],datasets:[{data:[154845,100564,3473],
+    data:{labels:['Grants','Donations','Program Fees'],datasets:[{data:mix,
       backgroundColor:[C.green,C.fresh,C.amber],borderColor:'#fffdf8',borderWidth:3}]},
     options:{responsive:true,maintainAspectRatio:false,cutout:'62%',
       plugins:{legend:{position:'bottom',labels:{boxWidth:12,padding:12}},
-        tooltip:{callbacks:{label:c=>c.label+': '+money(c.raw)+' ('+Math.round(c.raw/259082*100)+'%)'}}}}
+        tooltip:{callbacks:{label:c=>c.label+': '+money(c.raw)+' ('+Math.round(c.raw/mixTot*100)+'%)'}}}}
   });
 
   const keyLines=[
-    {l:'Total Grants',act:154845,tgt:255500,k:'inc'},{l:'Total Donations',act:100564,tgt:302500,k:'inc'},
-    {l:'Payroll',act:118213,tgt:282322,k:'exp'},{l:'Administration',act:148519,tgt:348805,k:'exp'},
-    {l:'Food Cost – VEGOUT',act:78026,tgt:218000,k:'exp'},{l:'Program Expense',act:108230,tgt:287500,k:'exp'},
+    {l:'Total Grants',act:212929,tgt:255500,k:'inc'},{l:'Total Donations',act:243288,tgt:302500,k:'inc'},
+    {l:'Payroll',act:193676,tgt:282322,k:'exp'},{l:'Administration',act:243298,tgt:348805,k:'exp'},
+    {l:'Food Cost – VEGOUT',act:173279,tgt:218000,k:'exp'},{l:'Program Expense',act:215705,tgt:287500,k:'exp'},
   ];
   charts.tgt=new Chart(document.getElementById('chTarget'),{
     type:'bar',
@@ -970,7 +1014,7 @@ function drawFinCharts(){
       ]},
     options:{indexAxis:'y',responsive:true,maintainAspectRatio:false,
       plugins:{legend:{position:'bottom',labels:{boxWidth:12,padding:14}},
-        tooltip:{callbacks:{label:c=>c.dataset.label+': '+money(c.raw)}}},
+        tooltip:{callbacks:{label:c=>c.dataset.label+': '+money(c.raw)+' ('+Math.round(keyLines[c.dataIndex].act/keyLines[c.dataIndex].tgt*100)+'% of target)'}}},
       scales:{x:{ticks:{callback:v=>'$'+(v/1000)+'k'},grid:{color:C.line}},y:{grid:{display:false}}}}
   });
 }
@@ -978,18 +1022,19 @@ function drawFinCharts(){
 function drawTownChart(){
   if(typeof Chart==='undefined') return;
   if(charts.town) try{charts.town.destroy()}catch(e){}
-  const sorted=TOWNS.slice().sort((a,b)=>(b.q1+b.q2)-(a.q1+a.q2)).filter(t=>t.q1+t.q2>0);
+  const sorted=TOWNS.slice().sort((a,b)=>b.ytd-a.ytd).filter(t=>t.ytd>0);
   charts.town=new Chart(document.getElementById('chTown'),{
     type:'bar',
     data:{labels:sorted.map(t=>t.town),
       datasets:[
-        {label:'Q1 (Jan–Mar)',data:sorted.map(t=>t.q1),backgroundColor:C.fresh,borderRadius:6,maxBarThickness:26},
-        {label:'Q2 (Apr–Jun)',data:sorted.map(t=>t.q2),backgroundColor:C.green,borderRadius:6,maxBarThickness:26},
+        {label:'Q1 (Jan–Mar)',data:sorted.map(t=>t.q1),backgroundColor:C.fresh,maxBarThickness:24},
+        {label:'Q2 (Apr–Jun)',data:sorted.map(t=>t.q2),backgroundColor:C.green,maxBarThickness:24},
+        {label:'Q3 (Jul–Sep)',data:sorted.map(t=>t.q3),backgroundColor:C.amber,maxBarThickness:24},
       ]},
     options:{indexAxis:'y',responsive:true,maintainAspectRatio:false,
       plugins:{legend:{position:'bottom',labels:{boxWidth:12,padding:14}},
-        tooltip:{callbacks:{label:c=>c.dataset.label+': '+fmt(c.raw)+' lbs'}}},
-      scales:{x:{stacked:false,ticks:{callback:v=>fmt(v)+' lbs'},grid:{color:C.line}},y:{grid:{display:false}}}}
+        tooltip:{callbacks:{label:c=>c.dataset.label+': '+fmtR(c.raw)+' lbs'}}},
+      scales:{x:{stacked:true,ticks:{callback:v=>fmt(v)+' lbs'},grid:{color:C.line}},y:{stacked:true,grid:{display:false}}}}
   });
 }
 
@@ -1017,7 +1062,7 @@ function openModal(id){
   valInput.value = (k.current!=null && !isNaN(k.current)) ? k.current : '';
   document.getElementById('mNote').value = k.note||'';
   let hint='';
-  if(k.type==='breakdown'||k.type==='fraction'){ hint='Composite metric — enter the headline number or edit the note.'; valInput.value=''; }
+  if(k.type==='breakdown'||k.type==='fraction'||k.type==='qbreak'){ hint='Composite metric — edit the note to add context.'; valInput.value=''; }
   else if(k.target!=null){ hint='Target: '+k.tlabel+(k.lower?' (lower is better)':'')+'. Baseline: '+k.blabel+'.'; }
   else { hint='Tracked as a trend — no fixed target.'; }
   document.getElementById('mHint').textContent=hint;
@@ -1031,7 +1076,7 @@ document.getElementById('mSave').onclick=()=>{
   const v=document.getElementById('mValue').value.trim();
   const note=document.getElementById('mNote').value.trim();
   overrides[editing.id]=overrides[editing.id]||{};
-  if(v!==''){ applyValue(editing,v); overrides[editing.id].value=v; }
+  if(v!==''&&editing.type!=='qbreak'&&editing.type!=='breakdown'&&editing.type!=='fraction'){ applyValue(editing,v); overrides[editing.id].value=v; }
   overrides[editing.id].note=note; editing.note=note;
   persist();
   rerenderArea(editing.id);
@@ -1050,7 +1095,7 @@ document.getElementById('lastUpdated').addEventListener('change',e=>{
   overrides.__lastUpdated=e.target.value; persist();
 });
 document.getElementById('resetBtn').onclick=()=>{
-  if(confirm('Clear all manually-entered updates and restore the original data?')){
+  {
     try{localStorage.removeItem(LS_KEY);}catch(e){}
     location.reload();
   }
@@ -1060,5 +1105,5 @@ document.getElementById('resetBtn').onclick=()=>{
 setTimeout(animateBars,200);
 
 </script>
-</body>
-</html>
+
+</body></html>
